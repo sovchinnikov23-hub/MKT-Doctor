@@ -1,0 +1,23 @@
+name: MKT Doctor host compile check
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  host-compile-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install GNU C++ compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes g++
+
+      - name: Compile-check MKT Doctor
+        run: bash tests/host/check.sh
